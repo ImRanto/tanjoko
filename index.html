@@ -76,6 +76,7 @@ header #new{padding:8px 20px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .row>.hint,.row>.note{grid-column:1/-1}.hint{font-size:13px;color:var(--soft);margin:4px 0}.warnd{color:var(--bad)}.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.quick button{font-size:13px}textarea{field-sizing:content;min-height:72px;max-height:240px}
 </style>
+<script>try{const v=localStorage.getItem('tanjoko-theme');if(v)document.documentElement.dataset.theme=v}catch(e){}</script>
 </head>
 <body>
 <main>
@@ -83,7 +84,7 @@ header #new{padding:8px 20px}
 <div class="brand"><img src="logo.svg" alt="Tanjoko" width="32" height="32"><b aria-hidden="true">Tanjoko</b></div>
 <div class="flex" style="gap:0"><button class="ghost" id="prev">‹</button><b id="year"></b><button class="ghost" id="next">›</button></div>
 <div class="flex"><div class="flex" id="langs"><button data-l="mg">MG</button><button data-l="fr">FR</button></div>
-<details class="menu" id="menu"><summary>⋯</summary><div><button id="bk" data-t="backup"></button></div></details></div>
+<details class="menu" id="menu"><summary>⋯</summary><div><button type="button" id="th"></button><button id="bk" data-t="backup"></button></div></details></div>
 </header>
 <p id="warn" class="err" role="alert"></p>
 <div class="side"><section class="box"><h2 id="title"></h2><div class="flex" id="sum"><div class="ring" id="ring"><b id="pct"></b></div><div><p id="count"></p><p class="soft" id="mot"></p></div></div></section>
@@ -253,6 +254,15 @@ function place(){const b=$('new');if(wide.matches)$('menu').before(b);else docum
 wide.addEventListener('change',place);place();
 // Clavier: N = tanjona vaovao
 document.addEventListener('keydown',e=>{if(e.key.toLowerCase()!=='n'||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;e.preventDefault();form()});
+// Mode mazava / maizina
+const sys=matchMedia('(prefers-color-scheme:dark)');
+const isDark=()=>(document.documentElement.dataset.theme||(sys.matches?'dark':'light'))==='dark';
+function themeUI(){const d=isDark();$('th').textContent=d?L('☀ Mode mazava','☀ Mode clair'):L('☾ Mode maizina','☾ Mode sombre');
+ document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=d?'#0c1714':'#f3f7f5')}
+$('th').onclick=()=>{const v=isDark()?'light':'dark';document.documentElement.dataset.theme=v;try{localStorage.setItem('tanjoko-theme',v)}catch(e){}$('menu').open=false;themeUI()};
+sys.addEventListener('change',themeUI);
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',themeUI));
+themeUI();
 render();
 </script>
 </body>
