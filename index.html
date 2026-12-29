@@ -8,6 +8,9 @@
 <meta name="theme-color" content="#0c1714" media="(prefers-color-scheme: dark)">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tanjoko</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f3f7f5;--card:#fff;--ink:#12261f;--soft:#4d645c;--line:#dce7e1;--edge:#768d85;--go:#0c7355;--on:#fff;--bad:#b4232a;--k0:#2563eb;--k1:#a86a00;--k2:#c9343a;--k3:#8e3fd1;--k4:#0e7c8b}
@@ -47,12 +50,12 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink)}dialog::backdrop
 .err{color:var(--bad);font-weight:600}
 #snack{position:fixed;inset:auto 16px calc(80px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;z-index:5;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;display:flex;gap:8px;align-items:center;justify-content:space-between}#snack button{background:var(--bg);color:var(--ink);flex:none}
 dialog[open],#snack{animation:up .2s ease-out}@keyframes up{from{opacity:0;transform:translateY(16px)}}
-.brand{display:none}
+.brand{display:flex;align-items:center;gap:8px}.brand img{display:block}.brand b{display:none}
 @media(min-width:900px){
 main{max-width:1200px;display:grid;grid-template-columns:340px minmax(0,1fr);column-gap:32px;align-content:start;align-items:start;padding:0 32px 48px}
 header,#warn{grid-column:1/-1}
 header{padding:16px 0;margin-bottom:24px;border-bottom:1px solid var(--line);gap:24px}
-.brand{display:block;font-size:24px;font-weight:800;margin-right:auto}
+.brand{margin-right:auto}.brand img{width:40px;height:40px}.brand b{display:block;font-size:24px;font-weight:800}
 header #new{padding:8px 20px}
 .bottom{display:none}
 .side{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
@@ -77,7 +80,7 @@ header #new{padding:8px 20px}
 <body>
 <main>
 <header class="flex between">
-<b class="brand">Tanjoko</b>
+<div class="brand"><img src="logo.svg" alt="Tanjoko" width="32" height="32"><b aria-hidden="true">Tanjoko</b></div>
 <div class="flex" style="gap:0"><button class="ghost" id="prev">‹</button><b id="year"></b><button class="ghost" id="next">›</button></div>
 <div class="flex"><div class="flex" id="langs"><button data-l="mg">MG</button><button data-l="fr">FR</button></div>
 <details class="menu" id="menu"><summary>⋯</summary><div><button id="bk" data-t="backup"></button></div></details></div>
