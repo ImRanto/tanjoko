@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="mg">
+<head>
+<meta charset="utf-8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tanjoko">
+<meta name="theme-color" content="#f3f7f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1714" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tanjoko</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f7f5;--card:#fff;--ink:#12261f;--soft:#4d645c;--line:#dce7e1;--edge:#768d85;--go:#0c7355;--on:#fff;--bad:#b4232a;--k0:#2563eb;--k1:#a86a00;--k2:#c9343a;--k3:#8e3fd1;--k4:#0e7c8b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1714;--card:#15241f;--ink:#e8f3ee;--soft:#9ab4aa;--line:#2a433b;--edge:#648379;--go:#52d1a5;--on:#05221a;--bad:#ff8a8e;--k0:#7db0ff;--k1:#f0b429;--k2:#ff8a8e;--k3:#c79bff;--k4:#5ccbda}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1714;--card:#15241f;--ink:#e8f3ee;--soft:#9ab4aa;--line:#2a433b;--edge:#648379;--go:#52d1a5;--on:#05221a;--bad:#ff8a8e;--k0:#7db0ff;--k1:#f0b429;--k2:#ff8a8e;--k3:#c79bff;--k4:#5ccbda}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:640px;margin:auto;padding:calc(8px + env(safe-area-inset-top,0px)) 16px calc(104px + env(safe-area-inset-bottom,0px))}
+h2,h3,p{margin:0}h2{font-size:20px;line-height:1.3}h3{font-size:16px}small,.soft{font-size:13px;color:var(--soft)}
+button,input,select,textarea{font:inherit;color:inherit;min-height:44px;max-width:100%}
+button{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 16px;font-weight:600;cursor:pointer}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:8px 12px}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.main,[aria-pressed=true]{background:var(--go);border-color:var(--go);color:var(--on)}
+.ghost{border:0;background:none;min-width:44px;padding:8px}.link{border:0;background:none;color:var(--go);padding:8px 0}
+.flex{display:flex;align-items:center;gap:8px}.between{justify-content:space-between}
+header{margin-bottom:8px}header .ghost{font-size:20px}header b{font-size:20px}#langs{gap:0}#langs button{min-width:44px;padding:8px;border-radius:0;font-size:13px}#langs :first-child{border-radius:12px 0 0 12px}#langs :last-child{border-radius:0 12px 12px 0}
+.menu{position:relative}.menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font-size:20px}.menu summary::-webkit-details-marker{display:none}.menu>div{position:absolute;right:0;top:48px;z-index:3;width:max-content;max-width:260px;display:grid;gap:8px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #0002}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+.ring{flex:none;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--go) calc(var(--p)*1%),var(--line) 0)}.ring b{width:88px;height:88px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:28px;font-weight:800}
+#sum{gap:16px;margin-top:8px}
+.step{display:flex;gap:12px;align-items:center;min-height:48px;cursor:pointer;padding:4px 0}.step input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--go)}.step input:checked+span{text-decoration:line-through;color:var(--soft)}.step small{display:block}
+.late{color:var(--bad);font-weight:600}
+#tabs button{flex:1}
+#filters{margin:8px 0;display:block;min-width:0}#chips{display:flex;gap:8px;overflow-x:auto;padding:4px;flex:1;min-width:0}#chips button{white-space:nowrap;overflow-wrap:normal;flex:none;border-radius:99px;font-size:13px}#fm{width:auto;margin:4px;font-size:13px}
+.goal{display:block;width:100%;text-align:left;font-weight:400;border-radius:16px;padding:16px;margin-bottom:8px;box-shadow:0 1px 2px #0000000a}.goal b{font-size:20px;line-height:1.3;min-width:0}.goal span{display:block}.goal span.flex{display:flex}
+.cat:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--k,var(--soft));margin-right:8px}
+.bar{display:block;height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--go)}
+.bottom{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px))}.bottom button{display:block;width:100%;max-width:608px;margin:auto}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0008}
+#sheet,#dlg{width:100%;height:100%;max-width:100%;max-height:100%;margin:0}
+#dlg[open],#f{display:flex;flex-direction:column}#f{height:100%;min-height:0}
+.pad{padding:16px}#fields{flex:1;overflow:auto}#fields label{display:block;font-weight:600;margin-top:16px}#fields>summary,#more summary{min-height:44px;cursor:pointer;padding-top:16px;font-weight:600}
+.row{border:1px solid var(--line);border-radius:12px;padding:8px;margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px}
+.foot{border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px))}.foot button{width:100%}
+.small{width:min(440px,calc(100% - 32px));border-radius:16px;max-height:90%}
+.err{color:var(--bad);font-weight:600}
+#snack{position:fixed;inset:auto 16px calc(80px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;z-index:5;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;display:flex;gap:8px;align-items:center;justify-content:space-between}#snack button{background:var(--bg);color:var(--ink);flex:none}
+dialog[open],#snack{animation:up .2s ease-out}@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.brand{display:none}
+@media(min-width:900px){
+main{max-width:1200px;display:grid;grid-template-columns:340px minmax(0,1fr);column-gap:32px;align-content:start;align-items:start;padding:0 32px 48px}
+header,#warn{grid-column:1/-1}
+header{padding:16px 0;margin-bottom:24px;border-bottom:1px solid var(--line);gap:24px}
+.brand{display:block;font-size:24px;font-weight:800;margin-right:auto}
+header #new{padding:8px 20px}
+.bottom{display:none}
+.side{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+#tabs button{flex:none;min-width:140px}
+#filters{display:flex;align-items:flex-start;gap:16px;margin:16px 0}
+#chips{flex-wrap:wrap;overflow:visible}
+#fm{flex:none}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+#list>.box{grid-column:1/-1;margin:0;padding:48px 16px;text-align:center}
+.goal{margin:0;height:100%;display:flex;flex-direction:column;justify-content:flex-start}
+#sheet{width:480px;margin:0 0 0 auto}
+#sheet .pad{padding:24px}
+#dlg{width:640px;height:90%;margin:auto;border-radius:16px}
+#fields,#dlg .pad,#dlg .foot{padding-left:24px;padding-right:24px}
+#snack{bottom:24px}
+}
+@media(hover:hover){button:hover,summary:hover{filter:brightness(.96)}.goal:hover{border-color:var(--go)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.row>.hint,.row>.note{grid-column:1/-1}.hint{font-size:13px;color:var(--soft);margin:4px 0}.warnd{color:var(--bad)}.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.quick button{font-size:13px}textarea{field-sizing:content;min-height:72px;max-height:240px}
+</style>
+</head>
+<body>
+<main>
+<header class="flex between">
+<b class="brand">Tanjoko</b>
+<div class="flex" style="gap:0"><button class="ghost" id="prev">‹</button><b id="year"></b><button class="ghost" id="next">›</button></div>
+<div class="flex"><div class="flex" id="langs"><button data-l="mg">MG</button><button data-l="fr">FR</button></div>
+<details class="menu" id="menu"><summary>⋯</summary><div><button id="bk" data-t="backup"></button></div></details></div>
+</header>
+<p id="warn" class="err" role="alert"></p>
+<div class="side"><section class="box"><h2 id="title"></h2><div class="flex" id="sum"><div class="ring" id="ring"><b id="pct"></b></div><div><p id="count"></p><p class="soft" id="mot"></p></div></div></section>
+<section class="box" id="week"></section></div>
+<div style="min-width:0"><div class="flex" id="tabs"><button id="todo"></button><button id="done"></button></div>
+<div class="flex" id="filters"><div id="chips"></div><select id="fm"></select></div>
+<div id="list"></div></div>
+</main>
+<div class="bottom"><button class="main" id="new" data-t="new"></button></div>
+
+<dialog id="sheet"><div class="pad" id="sb"></div></dialog>
+
+<dialog id="dlg"><form id="f" novalidate>
+<div class="flex pad" style="padding-bottom:0"><button type="button" class="ghost" id="cancel">✕</button><h2 id="ftitle"></h2></div>
+<div class="pad" id="fields">
+<label for="t" data-t="qt"></label><input id="t" autocomplete="off" enterkeyhint="next"><div class="quick" id="tsug"></div>
+<label for="c" data-t="cat"></label><select id="c"></select>
+<label for="d" data-t="qd"></label><input id="d" type="date"><p class="hint" id="dhint" aria-live="polite"></p><div class="quick" id="dquick"></div>
+<label data-t="steps"></label><div id="rows"></div><button type="button" class="link" id="add" data-t="add"></button>
+<details id="more"><summary data-t="more"></summary>
+<label for="w" data-t="qw"></label><textarea id="w"></textarea>
+<label for="m" data-t="qm"></label><input id="m" type="number" inputmode="decimal" min="0" step="any">
+<label for="u" data-t="qu"></label><input id="u" list="units"><datalist id="units"></datalist>
+<label for="o" data-t="qo"></label><textarea id="o"></textarea>
+<label for="v" data-t="qv"></label><textarea id="v"></textarea></details>
+</div>
+<div class="foot"><p class="err" id="ferr" role="alert"></p><button class="main" data-t="save"></button></div>
+</form></dialog>
+
+<dialog id="bdlg" class="small"><div class="pad"><h2 data-t="store"></h2><p class="soft" data-t="bhelp"></p><textarea id="bt" rows="8"></textarea><p id="bm" role="status"></p><div class="flex" style="flex-wrap:wrap"><button class="main" id="copy" data-t="copy"></button><button id="rest" data-t="restore"></button><button id="bx" data-t="close"></button></div></div></dialog>
+
+<dialog id="cf" class="small"><div class="pad"><h3 id="cq"></h3><p class="flex" style="flex-wrap:wrap;margin-top:16px"><button id="no" data-t="cancel"></button><button id="yes" class="main" data-t="yes"></button></p></div></dialog>
+
+<script>
+const T={
+backup:['Tahiry sy famerenana','Sauvegarde et restauration'],new:['+ Tanjona vaovao','+ Nouvel objectif'],
+qt:['Inona no tiako ho tratrarina?','Quel objectif voulez-vous atteindre ?'],cat:['Sokajy','Catégorie'],qd:['Rahoviana no tokony ho vita?','Pour quelle date ?'],steps:['Zavatra tokony hataoko','Actions à faire'],add:['+ Hampiditra dingana','+ Ajouter une action'],more:['Antsipiriany bebe kokoa','Plus de détails'],qw:['Nahoana no zava-dehibe amiko?','Pourquoi est-ce important ?'],qm:['Isa kendrena (tsy voatery)','Valeur visée (facultatif)'],qu:['Singa (Ar, boky, km...)','Unité (Ar, livres, km...)'],qo:['Sakana mety hitranga','Obstacle possible'],qv:['Vahaolana','Solution'],save:['Tehirizo','Enregistrer'],cancel:['Aoka ihany','Annuler'],
+store:['Tahiry','Sauvegarde'],bhelp:['Adikao ity soratra ity ary tehirizo any an-toeran-kafa. Raha hamerina, apetaho eto ny tahiry dia tsindrio “Avereno”.','Copiez ce texte et gardez-le ailleurs. Pour restaurer, collez-le ici puis touchez « Restaurer ».'],copy:['Adikao','Copier'],restore:['Avereno','Restaurer'],close:['Akatona','Fermer'],yes:['Eny, fafao','Oui, supprimer'],
+goals:['Tanjoko','Objectifs'],todo:['Atao','En cours'],fin:['Vita','Terminés'],all:['Sokajy rehetra','Toutes les catégories'],months:['Volana rehetra','Tous les mois'],
+m0:['Ny dingana voalohany dia ny manoratra ny tanjonao.','La première étape est d’écrire votre objectif.'],m1:['Vita daholo! Ankalazao izany.','Tout est fait ! Célébrez-le.'],m2:['Efa mihoatra ny antsasany ianao. Tohizo!','Vous avez passé la moitié. Continuez !'],m3:['Efa nanomboka ianao. Dingana iray indray.','C’est commencé. Encore une étape.'],m4:['Safidio ny dingana mora indrindra, ary atombohy anio.','Choisissez l’action la plus facile et commencez aujourd’hui.'],
+week:['Atao amin’ity herinandro ity','À faire cette semaine'],noweek:['Tsy misy atao amin’ity herinandro ity. Asio daty ny dingana iray.','Rien cette semaine. Donnez une date à une action.'],see:['Jereo daholo','Voir tout'],less:['Ahena','Voir moins'],late:['Dingana tara','Actions en retard'],
+nodone:['Mbola tsy misy tanjona vita.','Aucun objectif terminé pour l’instant.'],none:['Tsy misy tanjona mbola atao eto.','Aucun objectif en cours ici.'],first:['Tsindrio ny “Tanjona vaovao”.','Touchez « Nouvel objectif ».'],next:['Manaraka','Suivant'],
+prog:['Fandrosoana','Progression'],acts:['Dingana','Actions'],noacts:['Mbola tsy misy dingana. Tsindrio “⋯” dia “Hanova” mba hanampy.','Aucune action. Touchez « ⋯ » puis « Modifier » pour en ajouter.'],got:['Efa vita','Réalisé'],bilan:['Bilan isan-kerinandro','Bilan de la semaine'],ph:['Bilan: inona no nandroso, nanakana, ary hatao manaraka?','Bilan : qu’est-ce qui a avancé, bloqué, et la suite ?'],keep:['Raiketo ny bilan','Enregistrer le bilan'],kept:['Voatahiry ny bilan.','Bilan enregistré.'],empty:['Soraty aloha ny bilan.','Écrivez d’abord le bilan.'],why:['Antony','Motivation'],obs:['Sakana sy vahaolana','Obstacle et solution'],ob:['Sakana','Obstacle'],nothing:['Tsy misy voasoratra.','Rien de noté.'],
+edit:['Hanova','Modifier'],del:['Hamafa','Supprimer'],back:['Hiverina','Retour'],opts:['Safidy hafa','Plus d’options'],undo:['Foano','Annuler'],ticked:['Vita ny dingana.','Action cochée.'],gone:['Voafafa ny tanjona.','Objectif supprimé.'],
+newt:['Tanjona vaovao','Nouvel objectif'],date:['Daty (tsy voatery)','Date (facultatif)'],rm:['Esory ny dingana','Retirer l’action'],not:['Fenoy ny tanjona.','Écrivez l’objectif.'],nod:['Safidio ny daty.','Choisissez une date.'],
+copied:['Voadika.','Copié.'],manual:['Adikao amin’ny tanana ny soratra voafantina.','Copiez à la main le texte sélectionné.'],bad:['Tsy tahiry mety io.','Cette sauvegarde n’est pas valide.'],sure:['Hosoloina ny lisitra ankehitriny. Tsindrio indray raha eny.','La liste actuelle sera remplacée. Touchez encore pour confirmer.'],nosave:['Tsy voatahiry ato amin’ity navigateur ity ny lisitra.','La liste n’a pas pu être enregistrée dans ce navigateur.'],corrupt:['Tsy voavaky ny lisitra voatahiry, ary tsy hosoratana eo amboniny. Sokafy ny “Tahiry sy famerenana” mba handika azy.','La liste enregistrée est illisible et ne sera pas écrasée. Ouvrez « Sauvegarde et restauration » pour la copier.']};
+const CATS=[['Asa sy fianarana','Travail et études'],['Vola','Argent'],['Fahasalamana','Santé'],['Fianakaviana','Famille'],['Fivoarana manokana','Développement personnel']];
+const MONTHS=['Janoary,Febroary,Martsa,Aprily,Mey,Jona,Jolay,Aogositra,Septambra,Oktobra,Novambra,Desambra','Janvier,Février,Mars,Avril,Mai,Juin,Juillet,Août,Septembre,Octobre,Novembre,Décembre'].map(s=>s.split(','));
+const $=id=>document.getElementById(id),KEY='tanjoko2027';
+let lang='mg',raw=null,goals=[],locked=false;
+try{lang=localStorage.getItem('tanjoko-lang')||'mg';raw=localStorage.getItem(KEY)}catch(e){}
+const fr=()=>lang==='fr',L=(m,f)=>fr()?f:m,t=k=>T[k][fr()?1:0];
+function read(text){let a;try{a=JSON.parse(text)}catch(e){return}
+ if(!Array.isArray(a)||!a.every(g=>g&&typeof g.t==='string'&&/^\d{4}-\d\d-\d\d$/.test(g.d)&&(g.s==null||Array.isArray(g.s)&&g.s.every(x=>x&&typeof x.n==='string'))))return;
+ a.forEach(g=>{g.s=g.s||[];g.r=Array.isArray(g.r)?g.r.filter(x=>x&&x.d&&x.t):[]});return a}
+if(raw){const a=read(raw);if(a)goals=a;else locked=true}
+let year=2027,cat='',month=0,done=false,cur=null,editing=null,all=false,showLate=false,failed=false,timer,sure=false;const drafts=new Map();
+function save(){if(locked)return;try{localStorage.setItem(KEY,JSON.stringify(goals));failed=false}catch(e){failed=true}}
+const gp=g=>+g.m>0?Math.min(100,Math.floor((+g.n||0)*100/g.m)):g.s.length?Math.round(g.s.filter(x=>x.ok).length*100/g.s.length):0;
+const iso=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('sv')},dmy=d=>String(d).split('-').reverse().join('/');
+function left(g){if(gp(g)===100)return L('Vita','Terminé');const n=Math.round((new Date(g.d+'T00:00')-new Date().setHours(0,0,0,0))/864e5),a=Math.abs(n),s=a>1?'s':'';return n<0?L(`Tara ${a} andro`,`En retard de ${a} jour${s}`):L(`Andro ${a} sisa`,`${a} jour${s} restant${s}`)}
+function el(tag,parent,text,props){const e=document.createElement(tag);if(text!=null)e.textContent=text;Object.assign(e,props);parent.append(e);return e}
+const btn=(p,text,fn,cls='')=>el('button',p,text,{type:'button',className:cls,onclick:fn});
+function catEl(p,g,extra){const i=CATS.findIndex(c=>c[0]===g.c),e=el('span',p,(i<0?g.c||'':CATS[i][fr()?1:0])+(extra||''),{className:'cat soft'});if(i>=0)e.style.setProperty('--k',`var(--k${i})`)}
+function bar(p,g){el('i',el('span',p,null,{className:'bar'})).style.width=gp(g)+'%'}
+function hide(){$('snack')?.remove();clearTimeout(timer)}
+function snack(text,undo){hide();const s=el('div',$('sheet').open?$('sheet'):document.body,null,{id:'snack'});el('span',s,text).setAttribute('role','status');if(undo)btn(s,t('undo'),()=>{hide();undo();save();render()});timer=setTimeout(hide,6000)}
+function changed(g,before,undo){save();const win=before<100&&gp(g)===100;render();if(win)snack(L('🎉 Tratra: ','🎉 Objectif atteint : ')+g.t+L('. Arahabaina!','. Bravo !'),undo);else if(undo)snack(t('ticked'),undo)}
+function step(p,g,x,sub,key){const l=el('label',p,null,{className:'step'}),k=el('input',l,null,{type:'checkbox',checked:!!x.ok}),s=el('span',l,x.n);k.dataset.f=key;if(sub)el('small',s,sub);
+ k.onchange=()=>{const b=gp(g),was=x.ok;x.ok=k.checked;changed(g,b,k.checked?()=>x.ok=was:null)}}
+function week(){const box=$('week');box.textContent='';const items=goals.filter(g=>gp(g)<100).flatMap(g=>g.s.filter(x=>!x.ok&&x.d&&x.d<=iso(7)).map(x=>({g,x}))).sort((a,b)=>a.x.d.localeCompare(b.x.d));
+ const late=items.filter(i=>i.x.d<iso()),soon=items.filter(i=>i.x.d>=iso()),row=(i,n)=>step(box,i.g,i.x,`${i.g.t}, ${nice(i.x.d)}`,n);
+ if(late.length){const b=btn(box,`${t('late')}: ${late.length} ${showLate?'▴':'▾'}`,()=>{showLate=!showLate;render()},'link late');b.setAttribute('aria-expanded',showLate);b.dataset.f='late';if(showLate)late.forEach((i,n)=>row(i,'l'+n))}
+ el('h3',box,t('week'));if(!soon.length)el('p',box,t('noweek'),{className:'soft'});(all?soon:soon.slice(0,3)).forEach((i,n)=>row(i,'w'+n));
+ if(soon.length>3)btn(box,all?t('less'):`${t('see')} (${soon.length})`,()=>{all=!all;render()},'link')}
+function sheet(){const b=$('sb'),g=cur;b.textContent='';if(!g)return;
+ const top=el('div',b,null,{className:'flex between'});const x=btn(top,'←',()=>$('sheet').close(),'ghost');x.setAttribute('aria-label',t('back'));
+ const m=el('details',top,null,{className:'menu'});el('summary',m,'⋯').setAttribute('aria-label',t('opts'));const mm=el('div',m);btn(mm,t('edit'),()=>{m.open=false;form(g)});
+ btn(mm,t('del'),()=>{m.open=false;$('cq').textContent=L(`Fafana ve ny tanjona “${g.t}”?`,`Supprimer l’objectif « ${g.t} » ?`);$('cf').showModal()});
+ el('h2',b,g.t);catEl(b,g,', '+dmy(g.d));el('p',b,(gp(g)===100?'':(gp(g)?L('Eo am-panatanterahana. ','En cours. '):L('Mbola tsy natomboka. ','Pas commencé. ')))+left(g),{className:'soft'});
+ const sec=title=>{const s=el('section',b,null,{className:'box'});s.style.marginTop='16px';el('h3',s,title);return s};
+ let s=sec(`${t('prog')}: ${gp(g)} %`);bar(s,g);
+ if(+g.m>0){const l=el('label',s,`${t('got')} (${g.n||0} / ${g.m} ${g.u||''})`),k=el('input',l,null,{type:'number',min:0,step:'any',value:g.n||0});k.dataset.f='n';k.onchange=()=>{const was=gp(g);g.n=+k.value||0;changed(g,was)}}
+ s=sec(t('acts'));if(!g.s.length)el('p',s,t('noacts'),{className:'soft'});g.s.forEach((x,i)=>step(s,g,x,x.d&&nice(x.d),'s'+i));
+ s=sec(t('bilan'));const rv=el('textarea',s,null,{rows:3,placeholder:t('ph'),value:drafts.get(g)||''});rv.setAttribute('aria-label',t('bilan'));rv.oninput=()=>drafts.set(g,rv.value);
+ btn(s,t('keep'),()=>{const v=rv.value.trim();if(!v)return snack(t('empty'));g.r.unshift({d:iso(),t:v});drafts.delete(g);save();render();snack(t('kept'))});
+ g.r.slice(0,4).forEach(r=>el('p',s,dmy(r.d)+': '+r.t,{className:'soft'}));
+ s=sec(t('why'));el('p',s,g.w||t('nothing'));
+ s=sec(t('obs'));if(g.o)el('p',s,`${t('ob')}${fr()?' ':''}: ${g.o}`);if(g.v)el('p',s,`${t('qv')}${fr()?' ':''}: ${g.v}`);if(!g.o&&!g.v)el('p',s,t('nothing'))}
+function render(){const focus=document.activeElement?.dataset.f;
+ document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+ $('prev').ariaLabel=L('Taona teo aloha','Année précédente');$('next').ariaLabel=L('Taona manaraka','Année suivante');$('menu').firstChild.ariaLabel=t('opts');$('cancel').ariaLabel=t('cancel');$('bt').ariaLabel=t('store');
+ goals.sort((a,b)=>a.d.localeCompare(b.d));
+ const mine=goals.filter(g=>+g.d.slice(0,4)===year),acts=mine.flatMap(g=>g.s),p=mine.length?Math.floor(mine.reduce((s,g)=>s+gp(g),0)/mine.length):0,fin=mine.filter(g=>gp(g)===100);
+ $('year').textContent=year;$('title').textContent=document.title=t('goals')+' '+year;$('pct').textContent=p+'%';$('ring').style.setProperty('--p',p);
+ const ok=acts.filter(x=>x.ok).length;$('count').textContent=mine.length?L(`Tanjona ${mine.length}, dingana vita ${ok}/${acts.length}`,`Objectifs : ${mine.length}, actions faites : ${ok}/${acts.length}`):L('Atombohy amin’ny tanjona iray.','Commencez par un objectif.');
+ $('mot').textContent=t(!mine.length?'m0':p===100?'m1':p>=50?'m2':p>0?'m3':'m4');
+ $('warn').textContent=locked?t('corrupt'):failed?t('nosave'):'';
+ week();
+ $('todo').textContent=t('todo');$('done').textContent=`${t('fin')} (${fin.length})`;$('todo').setAttribute('aria-pressed',!done);$('done').setAttribute('aria-pressed',done);
+ const left0=$('chips').scrollLeft;$('chips').textContent='';[['',t('all')],...CATS.map(c=>[c[0],c[fr()?1:0]])].forEach(([v,n],i)=>{const b=btn($('chips'),n,()=>{cat=v;render()});b.dataset.f='c'+i;b.setAttribute('aria-pressed',cat===v)});$('chips').scrollLeft=left0;
+ $('fm').textContent='';[t('months'),...MONTHS[fr()?1:0]].forEach((n,i)=>el('option',$('fm'),n,{value:i}));$('fm').value=month;$('fm').ariaLabel=t('months');
+ const list=$('list');list.textContent='';const shown=mine.filter(g=>(gp(g)===100)===done&&(!cat||g.c===cat)&&(!month||+g.d.slice(5,7)===month));
+ if(!shown.length)el('p',list,done?t('nodone'):mine.length?t('none'):t('first'),{className:'box soft'});
+ shown.forEach((g,i)=>{const b=btn(list,null,()=>{cur=g;sheet();$('sheet').showModal();$('sheet').scrollTop=0},'goal');b.dataset.f='g'+i;
+  const h=el('span',b);h.className='flex between';el('b',h,g.t);el('strong',h,gp(g)+'%');catEl(b,g);el('span',b,`${dmy(g.d)}, ${left(g)}`,{className:'soft'});bar(b,g);
+  const n=g.s.find(x=>!x.ok);if(n)el('span',b,`${t('next')}${fr()?' ':''}: ${n.n}`)});
+ if($('sheet').open)sheet();
+ if(focus)document.querySelector(`[data-f="${focus}"]`)?.focus({preventScroll:true})}
+const WD=['Alahady,Alatsinainy,Talata,Alarobia,Alakamisy,Zoma,Asabotsy','dimanche,lundi,mardi,mercredi,jeudi,vendredi,samedi'].map(x=>x.split(','));
+const days=d=>Math.round((new Date(d+'T00:00')-new Date().setHours(0,0,0,0))/864e5);
+function rel(d){const n=days(d),a=Math.abs(n);return n===0?L('Anio','aujourd’hui'):n===1?L('Rahampitso','demain'):n===-1?L('Omaly','hier'):n>0?L(`Afaka andro ${a}`,`dans ${a} jours`):L(`Andro ${a} lasa`,`il y a ${a} jours`)}
+const nice=d=>Math.abs(days(d))<2?rel(d):dmy(d);
+const long=d=>{const x=new Date(d+'T00:00');return`${WD[fr()?1:0][x.getDay()]} ${x.getDate()} ${fr()?MONTHS[1][x.getMonth()].toLowerCase():MONTHS[0][x.getMonth()]} ${x.getFullYear()}, ${rel(d)}`};
+function hint(e,d,end){const past=d&&days(d)<0,after=d&&end&&d>end;e.textContent=!d?'':long(d)+(after?L('. Aorian’ny daty farany.','. Après l’échéance.'):past?L('. Efa lasa io daty io.','. Cette date est passée.'):'');e.classList.toggle('warnd',!!(past||after))}
+function hints(){hint($('dhint'),$('d').value);for(const r of $('rows').children)hint(r.querySelector('.hint'),r.querySelector('.sd').value,$('d').value)}
+function findDate(text){const m=text.match(/^(.*\S)\s+(?:(?:le|amin[’']ny)\s+)?(aujourd[’']hui|anio|demain|rahampitso|dans (\d+) jours?|afaka (?:andro )?(\d+)(?: andro)?|(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?|alahady|alatsinainy|talata|alarobia|alakamisy|zoma|asabotsy|dimanche|lundi|mardi|mercredi|jeudi|vendredi|samedi)$/i);
+ if(!m)return;const w=m[2].toLowerCase();let d;
+ if(m[5]){const now=new Date(),make=y=>new Date(y,m[6]-1,+m[5]);let x=make(+m[7]||now.getFullYear());if(!m[7]&&x.toLocaleDateString('sv')<iso())x=make(now.getFullYear()+1);if(x.getDate()!==+m[5]||x.getMonth()!==m[6]-1)return;d=x.toLocaleDateString('sv')}
+ else if(m[3]||m[4])d=iso(+(m[3]||m[4]));else if(/^(anio|aujourd)/.test(w))d=iso();else if(/^(demain|rahampitso)$/.test(w))d=iso(1);
+ else{const i=Math.max(...WD.map(l=>l.findIndex(x=>x.toLowerCase()===w)));d=iso((i-new Date().getDay()+7)%7||7)}
+ return{n:m[1],d}}
+function smart(r){const n=r.querySelector('.sn'),d=r.querySelector('.sd'),f=!d.value&&findDate(n.value.trim());if(!f)return;const old=n.value;n.value=f.n;d.value=f.d;
+ r.querySelector('.note')?.remove();const p=el('p',r,L('Daty hita tao amin’ny soratra. ','Date trouvée dans le texte. '),{className:'note hint'});btn(p,t('cancel'),()=>{n.value=old;d.value='';p.remove();hints()},'link');hints()}
+const GUESS=[['Vola','épargn|argent|économis|budget|dette|vola|tahiry|hitsitsy|trosa'],['Fahasalamana','courir|sport|santé|poids|marcher|dormir|hazakazaka|fanatanjahan|salama|lanja|torimaso'],['Fianakaviana','famille|enfant|parent|mariage|fianakaviana|ankizy|vady'],['Asa sy fianarana','travail|étude|examen|diplôme|projet|asa(?!\\p{L})|fianarana|fanadinana'],['Fivoarana manokana','lire|livre|apprendre|anglais|méditer|boky|mamaky|mianatra']];
+let picked=false;
+function suggest(){const v=$('t').value,box=$('tsug');box.textContent='';
+ if(!editing&&!picked){const g=GUESS.find(x=>new RegExp('(?<!\\p{L})(?:'+x[1]+')','iu').test(v));if(g)$('c').value=g[0]}
+ const m=v.match(/(\d{1,3}(?:[ .\u202f]\d{3})+|\d+(?:[.,]\d+)?)\s*(km|kg|ar|ariary|boky|livres?|andro|jours?)(?!\p{L})/iu);
+ if(m&&!$('m').value){const num=/[ .\u202f]\d{3}/.test(m[1])?m[1].replace(/\D/g,''):m[1].replace(',','.');btn(box,L('Arahina ny isa: ','Suivre la valeur : ')+m[1]+' '+m[2],()=>{$('m').value=num;$('u').value=m[2];$('more').open=true;box.textContent=''})}}
+function quick(){const q=$('dquick');q.textContent='';for(const md of ['03-31','06-30','09-30','12-31']){const d=year+'-'+md;if(d>=iso())btn(q,`${+md.slice(3)} ${MONTHS[fr()?1:0][+md.slice(0,2)-1]}`,()=>{$('d').value=d;hints()})}}
+function addRow(x){const r=el('div',$('rows'),null,{className:'row'});r.x=x||{};
+ const n=el('input',r,null,{value:r.x.n||'',className:'sn'});n.ariaLabel=t('acts');
+ n.enterKeyHint='next';n.onchange=()=>smart(r);
+ n.onkeydown=e=>{if(e.key!=='Enter')return;e.preventDefault();smart(r);if(n.value.trim())(r.nextElementSibling?.querySelector('.sn')||addRow()).focus()};
+ n.onpaste=e=>{const lines=e.clipboardData.getData('text').split(/\r?\n/).map(v=>v.trim()).filter(Boolean);if(lines.length<2)return;e.preventDefault();let last=r;lines.forEach((v,i)=>{const i2=i||n.value.trim()?addRow().parentElement:r;if(i2!==r){last.after(i2);last=i2}i2.querySelector('.sn').value=v;smart(i2)})};
+ const k=btn(r,'✕',()=>{r.remove();$('add').focus()},'ghost');k.ariaLabel=t('rm');
+ const l=el('label',r,t('date'),{className:'soft'});l.style.margin=0;el('input',l,null,{type:'date',value:r.x.d||'',className:'sd',onchange:hints});el('p',r,null,{className:'hint'});return n}
+function form(g){editing=g||null;$('f').reset();$('rows').textContent='';$('ferr').textContent='';$('more').open=false;$('ftitle').textContent=g?t('edit'):t('newt');
+ $('c').textContent='';CATS.forEach(c=>el('option',$('c'),c[fr()?1:0],{value:c[0]}));if(g&&g.c&&!CATS.some(c=>c[0]===g.c))el('option',$('c'),g.c,{value:g.c});
+ if(g){for(const k of ['t','c','w','d','o','v','m','u'])$(k).value=g[k]||'';g.s.forEach(addRow)}else{$('d').value=year+'-12-31';addRow()}
+ picked=false;$('tsug').textContent='';$('units').textContent='';['Ar','km','kg',L('boky','livres'),L('andro','jours')].forEach(v=>el('option',$('units'),null,{value:v}));quick();hints();$('dlg').showModal();$('fields').scrollTop=0;if(!g)$('t').focus()}
+$('f').onsubmit=e=>{e.preventDefault();const data={};for(const k of ['t','c','w','d','o','v','m','u'])data[k]=$(k).value.trim();
+ if(!data.t||!data.d){$('ferr').textContent=t(data.t?'nod':'not');$(data.t?'d':'t').focus();return}
+ data.s=[...$('rows').children].map(r=>{const x={...r.x,n:r.querySelector('.sn').value.trim(),ok:!!r.x.ok},d=r.querySelector('.sd').value;if(d)x.d=d;else delete x.d;return x}).filter(x=>x.n);
+ if(editing)Object.assign(editing,data);else goals.push({...data,r:[]});
+ year=+data.d.slice(0,4);cat='';month=0;done=false;$('dlg').close();save();render()};
+$('t').oninput=suggest;$('c').onchange=()=>picked=true;$('d').onchange=hints;
+$('t').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('rows').querySelector('.sn')?.focus()}};
+$('add').onclick=()=>addRow().focus();$('new').onclick=()=>form();$('cancel').onclick=()=>$('dlg').close();
+$('prev').onclick=()=>{year--;month=0;render()};$('next').onclick=()=>{year++;month=0;render()};
+$('todo').onclick=()=>{done=false;render()};$('done').onclick=()=>{done=true;render()};$('fm').onchange=()=>{month=+$('fm').value;render()};
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('tanjoko-lang',lang)}catch(e){}hide();render()});
+$('sheet').onclose=()=>{const s=$('snack');if(s&&$('sheet').contains(s))document.body.append(s);cur=null};
+$('no').onclick=()=>$('cf').close();
+$('yes').onclick=()=>{const g=cur;goals=goals.filter(x=>x!==g);$('cf').close();$('sheet').close();hide();save();render();snack(t('gone'),()=>goals.push(g))};
+$('bk').onclick=()=>{$('menu').open=false;$('bt').value=locked?raw:JSON.stringify(goals);$('bm').textContent='';sure=false;$('bdlg').showModal()};
+$('bx').onclick=()=>$('bdlg').close();$('bt').oninput=()=>sure=false;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('bt').value);$('bm').textContent=t('copied')}catch(e){$('bt').select();$('bm').textContent=t('manual')}};
+$('rest').onclick=()=>{const a=read($('bt').value);if(!a){$('bm').textContent=t('bad');return}if(!sure){sure=true;$('bm').textContent=t('sure');return}
+ goals=a;locked=false;drafts.clear();hide();save();$('bdlg').close();render()};
+document.addEventListener('click',e=>document.querySelectorAll('.menu[open]').forEach(m=>{if(!m.contains(e.target))m.open=false}));
+// Ordinateur: "Tanjona vaovao" eny ambony; téléphone: eny ambany
+const wide=matchMedia('(min-width:900px)');
+function place(){const b=$('new');if(wide.matches)$('menu').before(b);else document.querySelector('.bottom').append(b)}
+wide.addEventListener('change',place);place();
+// Clavier: N = tanjona vaovao
+document.addEventListener('keydown',e=>{if(e.key.toLowerCase()!=='n'||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;e.preventDefault();form()});
+render();
+</script>
+</body>
+</html>
